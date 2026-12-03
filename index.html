@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Harry Pink | Official Voxel Penguin World</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pixel Fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Tone.js for Retro 8-Bit Sound Effects & Chiptune Jukebox -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'pixel-title': ['"Press Start 2P"', 'cursive'],
+                        'pixel-body': ['"VT323"', 'monospace'],
+                    },
+                    colors: {
+                        harry: {
+                            lavender: '#c9b3dc',
+                            pink: '#f4a4c0',
+                            deepPink: '#d96b96',
+                            softPink: '#ffe6f0',
+                            cream: '#fff5f8',
+                            beak: '#686475',
+                            nightBg: '#1b1126',
+                            nightCard: '#2a1b3d',
+                            nightBorder: '#57367d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Pixel Art & Minecraft UI Styling */
+        :root {
+            --bg-sky-top: #ffd6e7;
+            --bg-sky-bottom: #fff0f6;
+            --card-bg: #fff8fb;
+            --card-border-light: #ffffff;
+            --card-border-dark: #c986a4;
+            --text-primary: #3b2338;
+            --text-secondary: #6e4568;
+            --grass-top: #ff8fb8;
+            --grass-dirt: #9e6b55;
+            --slot-bg: #8b8b8b;
+            --slot-light: #ffffff;
+            --slot-dark: #373737;
+        }
+
+        html.dark {
+            --bg-sky-top: #140b24;
+            --bg-sky-bottom: #26143d;
+            --card-bg: #26173b;
+            --card-border-light: #5c3a87;
+            --card-border-dark: #11081c;
+            --text-primary: #f8e8ff;
+            --text-secondary: #cbb0e0;
+            --grass-top: #b84d82;
+            --grass-dirt: #4d3238;
+            --slot-bg: #45325e;
+            --slot-light: #7c5ca6;
+            --slot-dark: #1c112b;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
+            color: var(--text-primary);
+            font-family: 'VT323', monospace;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+
+        /* Authentic Minecraft Beveled Panel */
+        .mc-panel {
+            background-color: var(--card-bg);
+            border: 4px solid #2d1b2e;
+            box-shadow:
+                inset 4px 4px 0px var(--card-border-light),
+                inset -4px -4px 0px var(--card-border-dark),
+                6px 6px 0px rgba(45, 27, 46, 0.25);
+            image-rendering: pixelated;
+        }
+
+        /* Minecraft Inventory Slot */
+        .mc-slot {
+            background-color: var(--slot-bg);
+            border: 3px solid #2d1b2e;
+            box-shadow:
+                inset 3px 3px 0px var(--slot-dark),
+                inset -3px -3px 0px var(--slot-light);
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        .mc-slot:hover {
+            filter: brightness(1.08);
+        }
+
+        /* Minecraft Chunky Button */
+        .mc-btn {
+            position: relative;
+            background-color: #f4a4c0;
+            color: #2d1b2e;
+            border: 3px solid #2d1b2e;
+            box-shadow:
+                inset 3px 3px 0px #ffd9e8,
+                inset -3px -3px 0px #c4688b,
+                0px 4px 0px #2d1b2e;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .mc-btn:hover {
+            background-color: #ffb8d1;
+        }
+
+        .mc-btn:active {
+            transform: translateY(3px);
+            box-shadow:
+                inset 3px 3px 0px #c4688b,
+                inset -3px -3px 0px #ffd9e8,
+                0px 1px 0px #2d1b2e;
+        }
+
+        .mc-btn-lavender {
+            background-color: #c9b3dc;
+            box-shadow:
+                inset 3px 3px 0px #eadcf7,
+                inset -3px -3px 0px #937aa8,
+                0px 4px 0px #2d1b2e;
+        }
+        .mc-btn-lavender:hover {
+            background-color: #d8c5e8;
+        }
+
+        .mc-btn-gold {
+            background-color: #ffe066;
+            box-shadow:
+                inset 3px 3px 0px #fff7cc,
+                inset -3px -3px 0px #cc9900,
+                0px 4px 0px #2d1b2e;
+        }
+        .mc-btn-gold:hover {
+            background-color: #ffea8f;
+        }
+
+        .mc-btn-active {
+            background-color: #ffe066 !important;
+            box-shadow:
+                inset 3px 3px 0px #fff5b8,
+                inset -3px -3px 0px #cca300,
+                0px 4px 0px #2d1b2e !important;
+        }
+
+        /* Pink Grass Block Divider */
+        .pink-grass-strip {
+            height: 28px;
+            width: 100%;
+            background-image:
+                linear-gradient(to bottom, var(--grass-top) 0%, var(--grass-top) 35%, transparent 35%),
+                repeating-linear-gradient(90deg, var(--grass-top) 0px, var(--grass-top) 16px, transparent 16px, transparent 32px),
+                linear-gradient(to bottom, var(--grass-dirt) 0%, var(--grass-dirt) 100%);
+            background-size: 100% 100%, 32px 18px, 100% 100%;
+            background-repeat: repeat-x;
+            border-top: 4px solid #2d1b2e;
+            border-bottom: 4px solid #2d1b2e;
+        }
+
+        /* Voxel Harry Animations */
+        @keyframes harryIdle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(0deg); }
+        }
+
+        @keyframes harryWaddle {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(-10deg) translateY(-10px); }
+            50% { transform: rotate(0deg) translateY(0); }
+            75% { transform: rotate(10deg) translateY(-10px); }
+        }
+
+        @keyframes harryDance {
+            0%, 100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+            20% { transform: scale(1.12, 0.88) translateY(6px) rotate(-6deg); }
+            45% { transform: scale(0.92, 1.12) translateY(-22px) rotate(8deg); }
+            70% { transform: scale(1.1, 0.9) translateY(4px) rotate(6deg); }
+            85% { transform: scale(0.95, 1.08) translateY(-14px) rotate(-8deg); }
+        }
+
+        @keyframes harrySpinJump {
+            0% { transform: translateY(0) scaleX(1); }
+            25% { transform: translateY(-28px) scaleX(0.15); }
+            50% { transform: translateY(-38px) scaleX(-1); }
+            75% { transform: translateY(-20px) scaleX(0.15); }
+            100% { transform: translateY(0) scaleX(1); }
+        }
+
+        @keyframes flipperWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-45deg); }
+            50% { transform: rotate(-15deg); }
+            75% { transform: rotate(-50deg); }
+        }
+
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+            50% { opacity: 1; transform: translate(-50%, -35px) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -65px) scale(1); }
+        }
+
+        @keyframes toastSlideDown {
+            0% { transform: translate(-50%, -120%); opacity: 0; }
+            15% { transform: translate(-50%, 0); opacity: 1; }
+            85% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(-50%, -120%); opacity: 0; }
+        }
+
+        .anim-idle { animation: harryIdle 2.4s ease-in-out infinite; }
+        .anim-waddle { animation: harryWaddle 0.55s ease-in-out infinite; }
+        .anim-dance { animation: harryDance 0.65s ease-in-out infinite; }
+        .anim-spin { animation: harrySpinJump 0.7s ease-in-out infinite; }
+        .anim-wave .harry-right-wing {
+            transform-origin: 185px 155px;
+            animation: flipperWave 0.5s ease-in-out infinite;
+        }
+
+        .popup-text {
+            position: absolute;
+            pointer-events: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75rem;
+            color: #ff2e7e;
+            text-shadow: 2px 2px 0px #ffffff, -1px -1px 0px #2d1b2e;
+            animation: floatUpFade 1.1s ease-out forwards;
+            z-index: 40;
+            white-space: nowrap;
+        }
+
+        .advancement-banner {
+            animation: toastSlideDown 3.6s ease-in-out forwards;
+        }
+
+        /* Floating Petals Canvas */
+        #petalCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Wooden Minecraft Sign Texture */
+        .mc-wood-sign {
+            background: repeating-linear-gradient(
+                0deg,
+                #c9965b 0px,
+                #c9965b 12px,
+                #b88348 12px,
+                #b88348 24px
+            );
+            border: 4px solid #3d2410;
+            box-shadow:
+                inset 3px 3px 0px #e3b77d,
+                inset -3px -3px 0px #8c5c2b,
+                4px 4px 0px rgba(0, 0, 0, 0.25);
+            color: #261405;
+        }
+
+        /* Sandbox Canvas Wrapper */
+        #sandboxCanvas {
+            image-rendering: pixelated;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* Minecraft XP Bar */
+        .mc-xp-bar {
+            background: #1a1a1a;
+            border: 2px solid #2d1b2e;
+            box-shadow: inset 0 2px 0 #000;
+        }
+        .mc-xp-fill {
+            background: linear-gradient(180deg, #80ff20 0%, #44b800 100%);
+            box-shadow: inset 0 2px 0 #c8ff99;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-pink-300 selection:text-purple-950">
+
+    <!-- Floating Cherry Blossom Petals & Pixel Hearts Background -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- Global Minecraft Advancement Toast Notification -->
+    <div id="globalAdvancementToast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md bg-[#212121] border-4 border-[#555555] shadow-[0_8px_0_rgba(0,0,0,0.45)] p-3 rounded-sm flex items-center gap-3 pointer-events-none">
+        <div id="toastAdvIcon" class="w-12 h-12 bg-[#3b2338] border-2 border-[#f4a4c0] flex items-center justify-center text-2xl shrink-0">
+            🏆
+        </div>
+        <div>
+            <div class="font-pixel-title text-[10px] text-[#ffff55]">Advancement Made!</div>
+            <div id="toastAdvTitle" class="font-pixel-title text-xs text-white mt-1">Cherry Blossom Explorer</div>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- Sticky Top Minecraft Hotbar-Style Navigation -->
+        <header class="sticky top-0 z-50 backdrop-blur-md bg-pink-100/90 dark:bg-purple-950/90 border-b-4 border-[#2d1b2e] px-3 sm:px-4 py-2.5">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-[#c9b3dc] border-3 border-[#2d1b2e] shadow-[inset_2px_2px_0_#fff,inset_-2px_-2px_0_#8d73a6] flex items-center justify-center rounded-sm group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 16 16" class="w-8 h-8">
+                            <rect x="2" y="2" width="12" height="12" fill="#c9b3dc"/>
+                            <rect x="3" y="4" width="4" height="6" fill="#ede4f5"/>
+                            <rect x="9" y="4" width="4" height="6" fill="#ede4f5"/>
+                            <rect x="4" y="6" width="2" height="2" fill="#1a1221"/>
+                            <rect x="10" y="6" width="2" height="2" fill="#1a1221"/>
+                            <rect x="6" y="8" width="4" height="2" fill="#686475"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-pixel-title text-xs sm:text-sm md:text-base tracking-tight text-[#d94682] dark:text-pink-300 block">MINECRAFT HARRY PINK</span>
+                        <div class="flex items-center gap-2 -mt-0.5">
+                            <span class="text-sm sm:text-base opacity-80">Voxel Penguin v1.21.4</span>
+                            <span class="px-1.5 py-0 bg-green-400/30 border border-green-700 text-xs font-bold rounded-sm text-green-900 dark:text-green-200">LVL <span id="navXpLevel">1</span></span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Navigation Links & Theme/Sound/Jukebox Toggles -->
+                <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <a href="#sandbox" class="mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm">Craft World</a>
+                    <a href="#wardrobe" class="mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm">Wardrobe</a>
+                    <a href="#crafting" class="mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm">Crafting</a>
+                    <a href="#lore" class="mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm">Lore</a>
+                    <a href="#guestbook" class="mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm">Signs</a>
+
+                    <!-- Chiptune Jukebox Music Toggle -->
+                    <button id="musicToggleBtn" onclick="toggleBackgroundMusic()" class="mc-btn mc-btn-lavender px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm flex items-center gap-1" title="Play Cherry Grove 8-Bit Jukebox">
+                        <span id="musicIcon">🎵</span>
+                        <span class="hidden lg:inline" id="musicLabel">Jukebox</span>
+                    </button>
+
+                    <!-- Sound Effects Toggle -->
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="mc-btn mc-btn-lavender px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm flex items-center gap-1" title="Toggle 8-Bit Sound Effects">
+                        <span id="soundIcon">🔊</span>
+                        <span class="hidden xl:inline">SFX</span>
+                    </button>
+
+                    <!-- Day / End-Night Toggle -->
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm flex items-center gap-1" title="Switch Cherry Day / End-Pink Night">
+                        <span id="themeIcon">🌸</span>
+                        <span id="themeLabel" class="hidden md:inline">Cherry Day</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="max-w-7xl mx-auto px-4 pt-8 pb-12 md:py-12 w-full">
+            <div class="mc-panel p-6 sm:p-8 md:p-10 rounded-md relative overflow-hidden">
+                <!-- Decorative Corner Voxel Blocks -->
+                <div class="hidden sm:block absolute top-3 left-3 w-4 h-4 bg-pink-300 border-2 border-[#2d1b2e]"></div>
+                <div class="hidden sm:block absolute top-3 right-3 w-4 h-4 bg-purple-300 border-2 border-[#2d1b2e]"></div>
+                <div class="hidden sm:block absolute bottom-3 left-3 w-4 h-4 bg-purple-300 border-2 border-[#2d1b2e]"></div>
+                <div class="hidden sm:block absolute bottom-3 right-3 w-4 h-4 bg-pink-300 border-2 border-[#2d1b2e]"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Column: Intro & Controls -->
+                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                            <span class="inline-block bg-pink-200 dark:bg-purple-900 border-2 border-[#2d1b2e] px-3 py-1 text-base sm:text-lg font-bold text-[#9c275b] dark:text-pink-200 rounded-sm">
+                                ★ LEGENDARY CHERRY GROVE MOB ★
+                            </span>
+                            <span class="inline-block bg-amber-200 dark:bg-amber-900/60 border-2 border-[#2d1b2e] px-2.5 py-1 text-base sm:text-lg font-bold text-amber-950 dark:text-amber-200 rounded-sm">
+                                HP: 20/20 ❤️
+                            </span>
+                        </div>
+
+                        <h1 class="font-pixel-title text-2xl sm:text-3xl md:text-4xl leading-snug text-[#d94682] dark:text-pink-300 drop-shadow-[2px_2px_0px_rgba(45,27,46,0.3)]">
+                            Meet Harry the Pink Minecraft Penguin!
+                        </h1>
+
+                        <p class="text-xl sm:text-2xl leading-relaxed opacity-90">
+                            Once a humble, well-loved plush companion, Harry was magically restored to maximum fluffiness and digitized into the blocky Cherry Blossom dimension! Click Harry or use the emote buttons below to make him squeak, waddle, wave, spin, and dance.
+                        </p>
+
+                        <!-- Action Emote Buttons -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
+                            <button onclick="triggerHarryAction('wave')" class="mc-btn px-3.5 py-2 text-lg sm:text-xl font-bold rounded-sm">
+                                👋 Wave Flipper
+                            </button>
+                            <button onclick="triggerHarryAction('waddle')" class="mc-btn mc-btn-lavender px-3.5 py-2 text-lg sm:text-xl font-bold rounded-sm">
+                                🐧 Happy Waddle
+                            </button>
+                            <button onclick="triggerHarryAction('dance')" class="mc-btn px-3.5 py-2 text-lg sm:text-xl font-bold rounded-sm">
+                                💃 Disco Dance
+                            </button>
+                            <button onclick="triggerHarryAction('spin')" class="mc-btn mc-btn-gold px-3.5 py-2 text-lg sm:text-xl font-bold rounded-sm">
+                                🌀 360° Spin Hop
+                            </button>
+                            <button onclick="triggerHarryAction('pet')" class="mc-btn mc-btn-lavender px-3.5 py-2 text-lg sm:text-xl font-bold rounded-sm">
+                                💖 Pet Harry
+                            </button>
+                        </div>
+
+                        <!-- Live Status & XP Progress Readout -->
+                        <div class="pt-2 space-y-2.5">
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-lg sm:text-xl">
+                                <span class="px-3 py-1 bg-white/70 dark:bg-black/30 border-2 border-[#2d1b2e] rounded-sm">
+                                    <strong>Mood:</strong> <span id="heroMoodText" class="text-[#d94682] dark:text-pink-300">Fluffy & Cheerful</span>
+                                </span>
+                                <span class="px-3 py-1 bg-white/70 dark:bg-black/30 border-2 border-[#2d1b2e] rounded-sm">
+                                    <strong>Outfit:</strong> <span id="heroOutfitText" class="text-purple-700 dark:text-purple-300">Classic Plush</span>
+                                </span>
+                            </div>
+
+                            <!-- Minecraft Experience Bar -->
+                            <div class="max-w-md mx-auto lg:mx-0">
+                                <div class="flex justify-between text-base font-bold mb-0.5">
+                                    <span>Harry Friendship XP</span>
+                                    <span>Level <span id="heroXpLevel">1</span> (<span id="heroXpPoints">25</span>/100 XP)</span>
+                                </div>
+                                <div class="mc-xp-bar w-full h-4 rounded-sm overflow-hidden p-0.5">
+                                    <div id="heroXpFill" class="mc-xp-fill h-full transition-all duration-300" style="width: 25%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Voxel Harry Mascot Stage -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                        <div id="harryStage" onclick="triggerHarryAction('click')" class="relative w-64 h-72 sm:w-72 sm:h-80 flex items-center justify-center cursor-pointer select-none group" title="Click Harry!">
+                            <!-- Radial Voxel Glow -->
+                            <div class="absolute inset-4 bg-pink-300/40 dark:bg-pink-500/20 rounded-full blur-xl group-hover:scale-110 transition-transform"></div>
+
+                            <!-- Custom Isometric / Voxel SVG of Harry the Pastel Lavender-Pink Penguin (Reflects Wardrobe Accessories!) -->
+                            <div id="harryMascotWrapper" class="anim-idle relative z-10 w-60 h-68 transition-transform">
+                                <svg id="heroHarrySvg" viewBox="0 0 240 265" class="w-full h-full drop-shadow-[0_10px_0_rgba(45,27,46,0.28)]">
+                                    <!-- Voxel Feet -->
+                                    <g id="harry-feet">
+                                        <rect x="65" y="232" width="40" height="16" fill="#5b5766" stroke="#2d1b2e" stroke-width="4"/>
+                                        <rect x="65" y="232" width="40" height="5" fill="#7c778a"/>
+                                        <rect x="135" y="232" width="40" height="16" fill="#5b5766" stroke="#2d1b2e" stroke-width="4"/>
+                                        <rect x="135" y="232" width="40" height="5" fill="#7c778a"/>
+                                    </g>
+
+                                    <!-- Left Flipper Wing -->
+                                    <g id="harry-left-wing">
+                                        <polygon points="24,135 56,125 56,195 20,185" fill="#b49cc9" stroke="#2d1b2e" stroke-width="4"/>
+                                        <polygon points="24,135 56,125 56,138 24,148" fill="#d8c6e8"/>
+                                    </g>
+
+                                    <!-- Right Flipper Wing (Animated on Wave) -->
+                                    <g class="harry-right-wing">
+                                        <polygon points="184,125 216,135 220,185 184,195" fill="#b49cc9" stroke="#2d1b2e" stroke-width="4"/>
+                                        <polygon points="184,125 216,135 216,148 184,138" fill="#d8c6e8"/>
+                                    </g>
+
+                                    <!-- Chunky Voxel Torso -->
+                                    <g id="harry-body">
+                                        <rect x="52" y="116" width="136" height="118" rx="4" fill="#c9b3dc" stroke="#2d1b2e" stroke-width="4"/>
+                                        <rect x="56" y="120" width="128" height="10" fill="#dfd0ed"/>
+                                        <rect x="172" y="120" width="12" height="110" fill="#a88ec2"/>
+
+                                        <!-- Stepped Voxel Belly Patch -->
+                                        <rect x="84" y="138" width="72" height="84" fill="#ece4f2"/>
+                                        <rect x="74" y="150" width="92" height="62" fill="#ece4f2"/>
+                                        <rect x="94" y="130" width="52" height="96" fill="#ece4f2"/>
+                                        <rect x="96" y="152" width="48" height="54" fill="#f7f2fa"/>
+                                    </g>
+
+                                    <!-- Wardrobe Neckwear Layer -->
+                                    <g id="hero-neckwear-layer"></g>
+
+                                    <!-- Voxel Head -->
+                                    <g id="harry-head">
+                                        <rect x="60" y="28" width="120" height="92" rx="4" fill="#c9b3dc" stroke="#2d1b2e" stroke-width="4"/>
+                                        <rect x="74" y="18" width="92" height="14" fill="#dfd0ed" stroke="#2d1b2e" stroke-width="4"/>
+                                        <rect x="166" y="32" width="10" height="84" fill="#a88ec2"/>
+
+                                        <!-- Eye Mask Patches -->
+                                        <rect x="70" y="44" width="42" height="62" fill="#ece4f2"/>
+                                        <rect x="128" y="44" width="42" height="62" fill="#ece4f2"/>
+                                        <rect x="78" y="96" width="84" height="14" fill="#ece4f2"/>
+
+                                        <!-- Forehead Bridge -->
+                                        <rect x="112" y="32" width="16" height="42" fill="#c9b3dc"/>
+
+                                        <!-- Pixel Eyes -->
+                                        <g id="harry-eyes">
+                                            <rect x="80" y="58" width="22" height="22" fill="#1b1324"/>
+                                            <rect x="82" y="60" width="8" height="8" fill="#ffffff"/>
+                                            <rect x="94" y="72" width="4" height="4" fill="#ffffff"/>
+                                            <rect x="138" y="58" width="22" height="22" fill="#1b1324"/>
+                                            <rect x="140" y="60" width="8" height="8" fill="#ffffff"/>
+                                            <rect x="152" y="72" width="4" height="4" fill="#ffffff"/>
+                                        </g>
+
+                                        <!-- Wardrobe Eyewear Layer -->
+                                        <g id="hero-eyewear-layer"></g>
+
+                                        <!-- Rosy Pixel Blush Cheeks -->
+                                        <g id="harry-blush" class="opacity-65 transition-opacity duration-300">
+                                            <rect x="68" y="82" width="14" height="8" fill="#ff7eb3"/>
+                                            <rect x="158" y="82" width="14" height="8" fill="#ff7eb3"/>
+                                        </g>
+
+                                        <!-- 3D Voxel Cross Beak -->
+                                        <g id="harry-beak">
+                                            <rect x="106" y="72" width="28" height="24" fill="#686475" stroke="#2d1b2e" stroke-width="3"/>
+                                            <rect x="98" y="78" width="44" height="12" fill="#7d788c" stroke="#2d1b2e" stroke-width="3"/>
+                                            <rect x="108" y="74" width="24" height="6" fill="#9792a6"/>
+                                        </g>
+
+                                        <!-- Wardrobe Hat Layer -->
+                                        <g id="hero-hat-layer"></g>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Voxel Shadow Platform -->
+                            <div class="absolute bottom-2 w-44 h-6 bg-[#2d1b2e]/25 rounded-sm border-2 border-[#2d1b2e]/30"></div>
+                        </div>
+
+                        <p class="text-lg opacity-80 mt-1 text-center animate-bounce">
+                            👆 Tap Harry for squeaks, XP & sparkles!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pink Grass Block Section Divider -->
+        <div class="pink-grass-strip" aria-hidden="true"></div>
+
+        <!-- INTERACTIVE MINI-GAME / BLOCK SANDBOX -->
+        <section id="sandbox" class="max-w-7xl mx-auto px-4 py-12 w-full">
+            <div class="text-center mb-8">
+                <span class="inline-block bg-pink-200 dark:bg-purple-900 border-2 border-[#2d1b2e] px-3 py-1 text-lg font-bold text-[#9c275b] dark:text-pink-200 mb-2">
+                    PLAYABLE 2D VOXEL ENGINE
+                </span>
+                <h2 class="font-pixel-title text-xl sm:text-2xl md:text-3xl text-[#d94682] dark:text-pink-300">
+                    Harry's Pink Craft World
+                </h2>
+                <p class="text-xl sm:text-2xl mt-2 opacity-90 max-w-3xl mx-auto">
+                    Build a pastel fortress for Harry! Move Harry using <strong>Arrow Keys / WASD</strong> or <strong>Mouse (Drag or Right-Click)</strong>, collect falling Pink Berries, and save/share your world JSON!
+                </p>
+            </div>
+
+            <div class="mc-panel p-4 sm:p-6 rounded-md">
+                <!-- Top HUD: Happiness Meter, Berry Score & Special Activities -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b-4 border-[#2d1b2e]/20">
+                    <!-- Happiness & Berry Collector Counter -->
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="font-pixel-title text-xs sm:text-sm">LOVE:</span>
+                        <div class="w-36 sm:w-44 h-7 bg-[#2d1b2e] p-1 rounded-sm">
+                            <div id="happinessBar" class="h-full bg-gradient-to-r from-pink-400 to-rose-500 transition-all duration-300 flex items-center justify-end pr-2 text-white font-bold text-base" style="width: 70%;">
+                                70%
+                            </div>
+                        </div>
+                        <span id="heartDisplay" class="text-lg sm:text-xl tracking-tighter">❤️❤️❤️❤️🤍</span>
+                        <span class="px-2.5 py-0.5 bg-pink-200 dark:bg-purple-900 border-2 border-[#2d1b2e] text-lg font-bold rounded-sm">
+                            🍓 Berries: <span id="berryScoreCount">0</span>
+                        </span>
+                    </div>
+
+                    <!-- Mini-Game Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="feedHarryBerry()" class="mc-btn px-3 py-1.5 text-base sm:text-lg font-bold rounded-sm">
+                            🍓 Feed Berry (+15%)
+                        </button>
+                        <button onclick="spawnCollectibleBerry()" class="mc-btn mc-btn-gold px-3 py-1.5 text-base sm:text-lg font-bold rounded-sm">
+                            ✨ Drop Wild Berry
+                        </button>
+                        <button id="discoToggleBtn" onclick="toggleSandboxDisco()" class="mc-btn mc-btn-lavender px-3 py-1.5 text-base sm:text-lg font-bold rounded-sm">
+                            🪩 Disco Floor: OFF
+                        </button>
+                        <button onclick="resetSandboxGrid()" class="mc-btn px-3 py-1.5 text-base sm:text-lg font-bold rounded-sm">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive 2D Voxel World Canvas -->
+                <div class="relative w-full bg-[#ffe8f2] dark:bg-[#1a1029] border-4 border-[#2d1b2e] rounded-sm overflow-hidden">
+                    <canvas id="sandboxCanvas" class="w-full block"></canvas>
+
+                    <!-- Floating Toast inside Sandbox -->
+                    <div id="sandboxToast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-[#2d1b2e] text-pink-200 px-4 py-1.5 border-2 border-pink-400 text-lg sm:text-xl font-bold rounded-sm shadow-lg pointer-events-none">
+                        Yum! Harry loved the Pink Berry!
+                    </div>
+                </div>
+
+                <!-- Mobile Touch D-Pad + Hotbar + World Save/Export Controls -->
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <!-- Left: On-Screen D-Pad for Mobile / Quick Click Movement -->
+                    <div class="lg:col-span-3 flex flex-col items-center">
+                        <span class="text-base font-bold opacity-80 mb-1">D-Pad / Arrow Keys</span>
+                        <div class="grid grid-cols-3 gap-1 w-32">
+                            <div></div>
+                            <button onclick="moveHarryByDelta(0, -1)" class="mc-btn py-1.5 text-lg font-bold rounded-sm" aria-label="Move Up">▲</button>
+                            <div></div>
+                            <button onclick="moveHarryByDelta(-1, 0)" class="mc-btn py-1.5 text-lg font-bold rounded-sm" aria-label="Move Left">◀</button>
+                            <button onclick="makeSandboxHarryHop()" class="mc-btn mc-btn-gold py-1.5 text-sm font-bold rounded-sm" title="Hop">HOP</button>
+                            <button onclick="moveHarryByDelta(1, 0)" class="mc-btn py-1.5 text-lg font-bold rounded-sm" aria-label="Move Right">▶</button>
+                            <div></div>
+                            <button onclick="moveHarryByDelta(0, 1)" class="mc-btn py-1.5 text-lg font-bold rounded-sm" aria-label="Move Down">▼</button>
+                            <div></div>
+                        </div>
+                    </div>
+
+                    <!-- Center: Minecraft Hotbar Block Selector -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <p id="selectedBlockName" class="font-pixel-title text-xs sm:text-sm mb-2 text-[#d94682] dark:text-pink-300">
+                            Selected: Pink Wool
+                        </p>
+                        <div id="hotbarContainer" class="inline-flex flex-wrap justify-center gap-1 sm:gap-1.5 bg-[#8b8b8b] p-2 border-4 border-[#2d1b2e] shadow-[inset_3px_3px_0_#c6c6c6,inset_-3px_-3px_0_#555555]">
+                            <!-- Hotbar slots injected via JS -->
+                        </div>
+                        <p class="text-base opacity-80 mt-2 text-center">
+                            Left-Click: Place/Mine • Drag Harry or Right-Click: Move Harry • Arrows/WASD: Walk
+                        </p>
+                    </div>
+
+                    <!-- Right: World Save / Load / Export JSON Blueprint -->
+                    <div class="lg:col-span-3 flex flex-col items-center lg:items-end gap-2">
+                        <span class="text-base font-bold opacity-80">World Blueprints</span>
+                        <div class="flex flex-wrap justify-center lg:justify-end gap-2">
+                            <button onclick="saveWorldToLocal()" class="mc-btn mc-btn-lavender px-3 py-1 text-base font-bold rounded-sm" title="Save to Browser Storage">
+                                💾 Save
+                            </button>
+                            <button onclick="loadWorldFromLocal()" class="mc-btn mc-btn-lavender px-3 py-1 text-base font-bold rounded-sm" title="Load Saved World">
+                                📂 Load
+                            </button>
+                            <button onclick="exportWorldJson()" class="mc-btn px-3 py-1 text-base font-bold rounded-sm" title="Copy World JSON to Clipboard">
+                                📋 Copy JSON
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pink Grass Block Section Divider -->
+        <div class="pink-grass-strip" aria-hidden="true"></div>
+
+        <!-- VOXEL SKIN WARDROBE & 3x3 CRAFTING TABLE -->
+        <section class="max-w-7xl mx-auto px-4 py-12 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- LEFT PANEL: HARRY'S VOXEL WARDROBE & AVATAR EXPORTER -->
+                <div id="wardrobe" class="mc-panel p-6 rounded-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                            <div>
+                                <span class="inline-block bg-pink-200 dark:bg-purple-900 border-2 border-[#2d1b2e] px-2.5 py-0.5 text-base font-bold text-[#9c275b] dark:text-pink-200">
+                                    CUSTOMIZER
+                                </span>
+                                <h2 class="font-pixel-title text-lg sm:text-xl text-[#d94682] dark:text-pink-300 mt-1">
+                                    Harry's Voxel Wardrobe
+                                </h2>
+                            </div>
+                            <button onclick="downloadHarryAvatarSvg()" class="mc-btn mc-btn-gold px-3 py-1.5 text-base sm:text-lg font-bold rounded-sm">
+                                ⬇️ Export Avatar SVG
+                            </button>
+                        </div>
+
+                        <p class="text-xl opacity-90 mb-5">
+                            Equip pixel accessories on Harry! Changes update both the Hero Mascot and your downloadable Voxel Avatar.
+                        </p>
+
+                        <!-- Wardrobe Categories -->
+                        <div class="space-y-4">
+                            <!-- Hats -->
+                            <div>
+                                <label class="font-pixel-title text-xs block mb-2">1. HEADWEAR</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="hatOptions">
+                                    <button onclick="equipAccessory('hat', 'none')" data-val="none" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm mc-btn-active">None</button>
+                                    <button onclick="equipAccessory('hat', 'flower')" data-val="flower" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm">🌸 Crown</button>
+                                    <button onclick="equipAccessory('hat', 'diamond')" data-val="diamond" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm">👑 Tiara</button>
+                                    <button onclick="equipAccessory('hat', 'party')" data-val="party" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm">🎉 Party Hat</button>
+                                </div>
+                            </div>
+
+                            <!-- Eyewear -->
+                            <div>
+                                <label class="font-pixel-title text-xs block mb-2">2. EYEWEAR</label>
+                                <div class="grid grid-cols-3 gap-2" id="eyeOptions">
+                                    <button onclick="equipAccessory('eye', 'none')" data-val="none" class="wardrobe-btn mc-btn mc-btn-lavender py-2 px-2 text-lg font-bold rounded-sm mc-btn-active">None</button>
+                                    <button onclick="equipAccessory('eye', 'shades')" data-val="shades" class="wardrobe-btn mc-btn mc-btn-lavender py-2 px-2 text-lg font-bold rounded-sm">🕶️ MLG Shades</button>
+                                    <button onclick="equipAccessory('eye', 'heart')" data-val="heart" class="wardrobe-btn mc-btn mc-btn-lavender py-2 px-2 text-lg font-bold rounded-sm">😍 Heart Specs</button>
+                                </div>
+                            </div>
+
+                            <!-- Neckwear -->
+                            <div>
+                                <label class="font-pixel-title text-xs block mb-2">3. COZY NECKWEAR</label>
+                                <div class="grid grid-cols-3 gap-2" id="neckOptions">
+                                    <button onclick="equipAccessory('neck', 'none')" data-val="none" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm mc-btn-active">None</button>
+                                    <button onclick="equipAccessory('neck', 'scarf')" data-val="scarf" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm">🧣 Pink Scarf</button>
+                                    <button onclick="equipAccessory('neck', 'bowtie')" data-val="bowtie" class="wardrobe-btn mc-btn py-2 px-2 text-lg font-bold rounded-sm">🎀 Bowtie</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t-4 border-[#2d1b2e]/20 flex items-center justify-between text-lg">
+                        <span><strong>Style Rating:</strong> <span id="styleRatingText" class="text-[#d94682] dark:text-pink-300">Cozy Classic (★☆☆)</span></span>
+                        <button onclick="randomizeOutfit()" class="mc-btn mc-btn-lavender px-3 py-1 text-base font-bold rounded-sm">🎲 Randomize</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: MINECRAFT 3x3 CRAFTING TABLE MINI-PUZZLE -->
+                <div id="crafting" class="mc-panel p-6 rounded-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                            <div>
+                                <span class="inline-block bg-amber-200 border-2 border-[#2d1b2e] px-2.5 py-0.5 text-base font-bold text-amber-950">
+                                    3x3 WORKBENCH
+                                </span>
+                                <h2 class="font-pixel-title text-lg sm:text-xl text-[#d94682] dark:text-pink-300 mt-1">
+                                    Harry's Crafting Table
+                                </h2>
+                            </div>
+                            <button onclick="clearCraftingGrid()" class="mc-btn px-3 py-1 text-base font-bold rounded-sm">
+                                Clear Grid
+                            </button>
+                        </div>
+
+                        <p class="text-xl opacity-90 mb-4">
+                            Select an ingredient below, click squares in the 3x3 grid to arrange a recipe, and craft Harry's legendary items for +25 XP!
+                        </p>
+
+                        <!-- Ingredient Palette -->
+                        <div class="flex flex-wrap gap-2 mb-4" id="ingredientPalette">
+                            <!-- Injected via JS -->
+                        </div>
+
+                        <!-- 3x3 Grid + Arrow + Output Slot -->
+                        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-3 bg-black/5 dark:bg-black/25 border-2 border-[#2d1b2e]/30 rounded-sm">
+                            <!-- 3x3 Matrix -->
+                            <div id="craftingMatrix" class="grid grid-cols-3 gap-1.5">
+                                <!-- 9 slots injected via JS -->
+                            </div>
+
+                            <!-- Pixel Arrow -->
+                            <div class="text-3xl sm:text-4xl font-bold select-none">➡</div>
+
+                            <!-- Crafted Result Slot -->
+                            <div class="flex flex-col items-center">
+                                <button id="craftOutputSlot" onclick="claimCraftedItem()" class="mc-slot w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center text-3xl sm:text-4xl cursor-pointer relative" title="Click to Claim Crafted Item">
+                                    ❓
+                                </button>
+                                <span id="craftOutputName" class="text-base font-bold mt-1 text-center max-w-[110px] leading-tight">Empty</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe Book Hints -->
+                    <div class="mt-4 pt-3 border-t-4 border-[#2d1b2e]/20 text-base sm:text-lg">
+                        <strong class="text-[#d94682] dark:text-pink-300">Recipe Book Hints:</strong>
+                        <ul class="list-disc list-inside opacity-90 mt-1 space-y-0.5">
+                            <li><strong>Golden Berry Tart:</strong> 🍓 Berry in center + 🌾 Wheat on left & right</li>
+                            <li><strong>Cherry Jukebox:</strong> 🪵 Cherry Planks all around + 💎 Rose Quartz in center</li>
+                            <li><strong>Plushie Heart Totem:</strong> 🧶 Pink Wool in top-left, top-right, and bottom-center</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Pink Grass Block Section Divider -->
+        <div class="pink-grass-strip" aria-hidden="true"></div>
+
+        <!-- HARRY'S ADVENTURES & LORE (ACHIEVEMENTS) -->
+        <section id="lore" class="max-w-7xl mx-auto px-4 py-12 w-full">
+            <div class="text-center mb-8">
+                <span class="inline-block bg-purple-200 dark:bg-purple-900 border-2 border-[#2d1b2e] px-3 py-1 text-lg font-bold text-[#5e3582] dark:text-purple-200 mb-2">
+                    ADVANCEMENTS & LORE CHRONICLE
+                </span>
+                <h2 class="font-pixel-title text-xl sm:text-2xl md:text-3xl text-[#d94682] dark:text-pink-300">
+                    Harry's Adventures & Lore
+                </h2>
+                <p class="text-xl sm:text-2xl mt-2 opacity-90 max-w-2xl mx-auto">
+                    Click any advancement card to inspect Harry's legendary journey from a cherished plushie to the ruler of the Pastel Voxel Realm.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Achievement Card 1 -->
+                <div onclick="celebrateAchievement(this, 'Restored to Fluffiness!')" class="mc-panel p-5 rounded-md flex items-start gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                    <div class="w-16 h-16 shrink-0 bg-[#e8d8f5] border-4 border-[#2d1b2e] flex items-center justify-center text-3xl shadow-[inset_3px_3px_0_#fff]">
+                        ✨
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-[#d94682] dark:text-pink-300">
+                            Advancement Made!
+                        </div>
+                        <h3 class="font-pixel-title text-sm sm:text-base mt-1">
+                            Restored to Fluffiness
+                        </h3>
+                        <p class="text-lg sm:text-xl mt-2 opacity-90 leading-snug">
+                            After years of cozy adventures, Harry underwent the Great Spa Restoration—emerging with brand-new lavender-pink fleece, sparkling eyes, and maximum cuddliness.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Achievement Card 2 -->
+                <div onclick="celebrateAchievement(this, 'Entered the Voxel Realm!')" class="mc-panel p-5 rounded-md flex items-start gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                    <div class="w-16 h-16 shrink-0 bg-[#ffd1e3] border-4 border-[#2d1b2e] flex items-center justify-center text-3xl shadow-[inset_3px_3px_0_#fff]">
+                        🧊
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-[#d94682] dark:text-pink-300">
+                            Challenge Complete!
+                        </div>
+                        <h3 class="font-pixel-title text-sm sm:text-base mt-1">
+                            Entered the Voxel Realm
+                        </h3>
+                        <p class="text-lg sm:text-xl mt-2 opacity-90 leading-snug">
+                            Stepping through a shimmering Rose Quartz portal, Harry transformed into a 100% block-built voxel penguin while keeping his soft plushie charm intact.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Achievement Card 3 -->
+                <div onclick="celebrateAchievement(this, 'Cherry Grove Explorer!')" class="mc-panel p-5 rounded-md flex items-start gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                    <div class="w-16 h-16 shrink-0 bg-[#ffe4ef] border-4 border-[#2d1b2e] flex items-center justify-center text-3xl shadow-[inset_3px_3px_0_#fff]">
+                        🌸
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-[#d94682] dark:text-pink-300">
+                            Biome Discovered!
+                        </div>
+                        <h3 class="font-pixel-title text-sm sm:text-base mt-1">
+                            Cherry Grove Explorer
+                        </h3>
+                        <p class="text-lg sm:text-xl mt-2 opacity-90 leading-snug">
+                            Harry claimed the highest pink-petal hill as his home base, befriending pastel sheep, pink axolotls, and bees who love his lavender wool coat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Achievement Card 4 -->
+                <div onclick="celebrateAchievement(this, 'Master Waddle Dancer!')" class="mc-panel p-5 rounded-md flex items-start gap-4 cursor-pointer hover:-translate-y-1 transition-transform">
+                    <div class="w-16 h-16 shrink-0 bg-[#fff2b2] border-4 border-[#2d1b2e] flex items-center justify-center text-3xl shadow-[inset_3px_3px_0_#fff]">
+                        🎶
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-[#d94682] dark:text-pink-300">
+                            Goal Reached!
+                        </div>
+                        <h3 class="font-pixel-title text-sm sm:text-base mt-1">
+                            Master Waddle Dancer
+                        </h3>
+                        <p class="text-lg sm:text-xl mt-2 opacity-90 leading-snug">
+                            Whenever a Jukebox plays Pigstep or Cherry Groove, Harry breaks into his signature double-flipper waddle dance that boosts nearby players with Regeneration II.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAN GUESTBOOK / WOODEN SIGNS SECTION -->
+        <section id="guestbook" class="max-w-7xl mx-auto px-4 py-12 w-full">
+            <div class="mc-panel p-6 sm:p-8 rounded-md">
+                <div class="text-center mb-6">
+                    <span class="inline-block bg-amber-200 border-2 border-[#2d1b2e] px-3 py-1 text-lg font-bold text-amber-950 mb-2">
+                        CHERRY OAK SIGNPOSTS
+                    </span>
+                    <h2 class="font-pixel-title text-xl sm:text-2xl text-[#d94682] dark:text-pink-300">
+                        Leave a Sign for Harry
+                    </h2>
+                    <p class="text-xl opacity-90 mt-1">
+                        Craft a blocky wooden sign to leave a sweet note in Harry's village! (Saved locally in your browser)
+                    </p>
+                </div>
+
+                <!-- Sign Crafting Form -->
+                <form id="signForm" onsubmit="addFanSign(event)" class="max-w-xl mx-auto mb-8 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input
+                            type="text"
+                            id="visitorName"
+                            maxlength="20"
+                            required
+                            placeholder="Your GamerTag..."
+                            class="sm:col-span-1 px-3 py-2 text-xl bg-white dark:bg-[#1b102b] border-3 border-[#2d1b2e] rounded-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+                        />
+                        <input
+                            type="text"
+                            id="visitorMessage"
+                            maxlength="90"
+                            required
+                            placeholder="Write your sign message for Harry..."
+                            class="sm:col-span-2 px-3 py-2 text-xl bg-white dark:bg-[#1b102b] border-3 border-[#2d1b2e] rounded-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+                        />
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="mc-btn px-6 py-2 text-xl font-bold rounded-sm">
+                            🪧 Place Wooden Sign
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Placed Wooden Signs Grid -->
+                <div id="signsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Pre-populated signs + user-added signs -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-auto border-t-4 border-[#2d1b2e] bg-pink-200/80 dark:bg-purple-950/90 py-6 px-4 text-center">
+            <div class="max-w-4xl mx-auto space-y-2">
+                <p class="font-pixel-title text-xs sm:text-sm text-[#d94682] dark:text-pink-300">
+                    MINECRAFT HARRY PINK ★ CHERRY BLOSSOM EDITION
+                </p>
+                <p class="text-lg sm:text-xl opacity-85">
+                    Crafted with 100% Pastel Pink Wool, Lavender Ice & Voxel Penguin Love. Ready for GitHub Pages!
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /* ==========================================================================
+           1. RETRO 8-BIT AUDIO ENGINE & CHIPTUNE JUKEBOX (TONE.JS)
+           ========================================================================== */
+        let soundEnabled = true;
+        let synth = null;
+        let musicPlaying = false;
+        let musicLoop = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'square' },
+                    envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.15 },
+                    volume: -14
+                }).toDestination();
+            }
+        }
+
+        function playSfx(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                if (type === 'squeak') {
+                    synth.triggerAttackRelease('C6', '16n', now);
+                    synth.triggerAttackRelease('G6', '16n', now + 0.07);
+                } else if (type === 'place') {
+                    synth.triggerAttackRelease('E5', '32n', now);
+                } else if (type === 'break') {
+                    synth.triggerAttackRelease('A3', '32n', now);
+                } else if (type === 'berry') {
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+                    synth.triggerAttackRelease('C6', '8n', now + 0.1);
+                } else if (type === 'dance') {
+                    synth.triggerAttackRelease('F5', '16n', now);
+                    synth.triggerAttackRelease('A5', '16n', now + 0.1);
+                    synth.triggerAttackRelease('C6', '16n', now + 0.2);
+                } else if (type === 'craft') {
+                    synth.triggerAttackRelease(['G4', 'B4', 'D5'], '16n', now);
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n', now + 0.12);
+                }
+            } catch (e) {
+                // Fail gracefully if audio context blocked
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSfx('place');
+        }
+
+        function toggleBackgroundMusic() {
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const btn = document.getElementById('musicToggleBtn');
+                const icon = document.getElementById('musicIcon');
+
+                if (!musicPlaying) {
+                    musicPlaying = true;
+                    btn.classList.add('mc-btn-active');
+                    icon.textContent = '🎶';
+
+                    // Peaceful Cherry Blossom 8-Bit Melody
+                    const notes = [
+                        'E5', 'G5', 'A5', 'G5',
+                        'E5', 'D5', 'C5', 'D5',
+                        'E5', 'G5', 'B5', 'A5',
+                        'G5', 'E5', 'D5', null
+                    ];
+                    let step = 0;
+                    musicLoop = new Tone.Loop((time) => {
+                        const note = notes[step % notes.length];
+                        if (note && soundEnabled && synth) {
+                            synth.triggerAttackRelease(note, '8n', time, 0.35);
+                        }
+                        step++;
+                    }, '4n').start(0);
+
+                    Tone.Transport.bpm.value = 116;
+                    Tone.Transport.start();
+                    showGlobalAdvancement('🎶', 'Cherry Grove Jukebox Playing!');
+                } else {
+                    musicPlaying = false;
+                    btn.classList.remove('mc-btn-active');
+                    icon.textContent = '🎵';
+                    if (musicLoop) {
+                        musicLoop.stop();
+                        musicLoop.dispose();
+                        musicLoop = null;
+                    }
+                    Tone.Transport.stop();
+                }
+            } catch (e) {
+                // Fallback if Tone Transport unavailable
+            }
+        }
+
+        /* ==========================================================================
+           2. XP & ADVANCEMENT SYSTEM
+           ========================================================================== */
+        let xpPoints = 25;
+        let xpLevel = 1;
+        const unlockedAdvancements = new Set();
+
+        function addXp(amount) {
+            xpPoints += amount;
+            while (xpPoints >= 100) {
+                xpPoints -= 100;
+                xpLevel += 1;
+                showGlobalAdvancement('⭐', `Level Up! Friendship Level ${xpLevel}`);
+            }
+            document.getElementById('navXpLevel').textContent = xpLevel;
+            document.getElementById('heroXpLevel').textContent = xpLevel;
+            document.getElementById('heroXpPoints').textContent = xpPoints;
+            document.getElementById('heroXpFill').style.width = `${xpPoints}%`;
+        }
+
+        let advToastTimer = null;
+        function showGlobalAdvancement(icon, title) {
+            const toast = document.getElementById('globalAdvancementToast');
+            document.getElementById('toastAdvIcon').textContent = icon;
+            document.getElementById('toastAdvTitle').textContent = title;
+            toast.classList.remove('hidden', 'advancement-banner');
+            void toast.offsetWidth;
+            toast.classList.add('advancement-banner');
+            clearTimeout(advToastTimer);
+            advToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3600);
+        }
+
+        /* ==========================================================================
+           3. THEME TOGGLE (CHERRY BLOSSOM DAY / END-PINK NIGHT)
+           ========================================================================== */
+        let isNightMode = false;
+
+        function toggleTheme() {
+            isNightMode = !isNightMode;
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+
+            if (isNightMode) {
+                htmlEl.classList.add('dark');
+                icon.textContent = '🌙';
+                label.textContent = 'End-Pink Night';
+            } else {
+                htmlEl.classList.remove('dark');
+                icon.textContent = '🌸';
+                label.textContent = 'Cherry Day';
+            }
+            playSfx('place');
+            drawSandbox();
+        }
+
+        /* ==========================================================================
+           4. HERO INTERACTIVE HARRY MASCOT
+           ========================================================================== */
+        let actionTimeout = null;
+
+        function spawnPopupText(text) {
+            const stage = document.getElementById('harryStage');
+            const popup = document.createElement('div');
+            popup.className = 'popup-text';
+            popup.textContent = text;
+            const randX = 35 + Math.random() * 30;
+            const randY = 15 + Math.random() * 25;
+            popup.style.left = `${randX}%`;
+            popup.style.top = `${randY}%`;
+            stage.appendChild(popup);
+            setTimeout(() => popup.remove(), 1100);
+        }
+
+        function triggerHarryAction(action) {
+            const wrapper = document.getElementById('harryMascotWrapper');
+            const moodText = document.getElementById('heroMoodText');
+            const blush = document.getElementById('harry-blush');
+
+            wrapper.classList.remove('anim-idle', 'anim-waddle', 'anim-dance', 'anim-wave', 'anim-spin');
+            void wrapper.offsetWidth;
+
+            if (action === 'click') {
+                const options = ['wave', 'waddle', 'dance', 'spin', 'pet'];
+                action = options[Math.floor(Math.random() * options.length)];
+            }
+
+            if (action === 'wave') {
+                wrapper.classList.add('anim-wave', 'anim-idle');
+                moodText.textContent = 'Waving Hello! 👋';
+                spawnPopupText('*Squeak!*');
+                playSfx('squeak');
+            } else if (action === 'waddle') {
+                wrapper.classList.add('anim-waddle');
+                moodText.textContent = 'Happy Waddling! 🐧';
+                spawnPopupText('*Waddle!*');
+                playSfx('squeak');
+            } else if (action === 'dance') {
+                wrapper.classList.add('anim-dance');
+                moodText.textContent = 'Grooving to Pigstep! 🎶';
+                spawnPopupText('*Boogie!*');
+                playSfx('dance');
+            } else if (action === 'spin') {
+                wrapper.classList.add('anim-spin');
+                moodText.textContent = '360° Voxel Flip! 🌀';
+                spawnPopupText('*Wheee!*');
+                playSfx('dance');
+            } else if (action === 'pet') {
+                wrapper.classList.add('anim-idle');
+                blush.style.opacity = '1';
+                moodText.textContent = 'Blushing & Cozy 💖';
+                spawnPopupText('*Blush! ♥*');
+                playSfx('berry');
+            }
+
+            addXp(5);
+
+            clearTimeout(actionTimeout);
+            actionTimeout = setTimeout(() => {
+                wrapper.classList.remove('anim-waddle', 'anim-dance', 'anim-wave', 'anim-spin');
+                wrapper.classList.add('anim-idle');
+                blush.style.opacity = '0.65';
+                moodText.textContent = 'Fluffy & Cheerful';
+            }, 2600);
+        }
+
+        /* ==========================================================================
+           5. FLOATING CHERRY BLOSSOM PETALS & PIXEL HEARTS CANVAS
+           ========================================================================== */
+        const petalCanvas = document.getElementById('petalCanvas');
+        const pCtx = petalCanvas.getContext('2d');
+        let particles = [];
+
+        function resizePetalCanvas() {
+            petalCanvas.width = window.innerWidth;
+            petalCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizePetalCanvas);
+        resizePetalCanvas();
+
+        function createParticles() {
+            particles = [];
+            const count = Math.min(35, Math.floor(window.innerWidth / 35));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * petalCanvas.width,
+                    y: Math.random() * petalCanvas.height,
+                    size: 6 + Math.floor(Math.random() * 6),
+                    speedY: 0.6 + Math.random() * 1.1,
+                    speedX: -0.5 + Math.random() * 1.0,
+                    isHeart: Math.random() > 0.78,
+                    color: ['#ff9ec4', '#ffc2dc', '#d7bdf2', '#ff70a6'][Math.floor(Math.random() * 4)]
+                });
+            }
+        }
+        createParticles();
+
+        function animatePetals() {
+            pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+            for (let p of particles) {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.02) * 0.4;
+
+                if (p.y > petalCanvas.height + 15) {
+                    p.y = -15;
+                    p.x = Math.random() * petalCanvas.width;
+                }
+                if (p.x > petalCanvas.width + 15) p.x = -15;
+                if (p.x < -15) p.x = petalCanvas.width + 15;
+
+                pCtx.fillStyle = p.color;
+                if (p.isHeart) {
+                    const s = Math.max(2, Math.floor(p.size / 3));
+                    pCtx.fillRect(p.x, p.y, s, s);
+                    pCtx.fillRect(p.x + s * 2, p.y, s, s);
+                    pCtx.fillRect(p.x - s, p.y + s, s * 5, s);
+                    pCtx.fillRect(p.x, p.y + s * 2, s * 3, s);
+                    pCtx.fillRect(p.x + s, p.y + s * 3, s, s);
+                } else {
+                    pCtx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+                    pCtx.fillStyle = '#ffffff';
+                    pCtx.fillRect(p.x + 1, p.y + 1, 2, 2);
+                }
+            }
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+
+        /* ==========================================================================
+           6. HARRY'S PINK CRAFT WORLD (INTERACTIVE 2D VOXEL SANDBOX)
+           ========================================================================== */
+        const sandboxCanvas = document.getElementById('sandboxCanvas');
+        const sCtx = sandboxCanvas.getContext('2d');
+
+        const COLS = 16;
+        const ROWS = 9;
+        let tileSize = 44;
+
+        // Expanded Block Definitions
+        const BLOCK_TYPES = [
+            { id: 'pink_wool', name: 'Pink Wool', main: '#f4a4c0', top: '#ffd1e3', side: '#cf7a99', icon: '🧶' },
+            { id: 'cherry_planks', name: 'Cherry Planks', main: '#e69bb8', top: '#f7bfd4', side: '#bd718f', icon: '🪵' },
+            { id: 'rose_quartz', name: 'Rose Quartz', main: '#f7dce6', top: '#ffffff', side: '#d9b4c2', icon: '💎' },
+            { id: 'lavender_ice', name: 'Lavender Ice', main: '#c9b3dc', top: '#eadcf7', side: '#9d82b5', icon: '🧊' },
+            { id: 'glowstone', name: 'Pink Glowstone', main: '#ffdf73', top: '#fff7cc', side: '#e0a93b', icon: '💡' },
+            { id: 'jukebox', name: 'Cherry Jukebox', main: '#8f475e', top: '#d96b96', side: '#592637', icon: '📻' },
+            { id: 'flower', name: 'Cherry Flower', main: 'transparent', top: '#ff69a6', side: '#58b368', icon: '🌸' },
+            { id: 'pickaxe', name: 'Diamond Pickaxe (Break)', main: 'transparent', top: '#73f0ff', side: '#3bb5c4', icon: '⛏️' }
+        ];
+
+        let selectedTool = 'pink_wool';
+        let grid = [];
+        let harryPos = { col: 7, row: 6, hopOffset: 0, facing: 1 };
+        let isDraggingHarry = false;
+        let happiness = 70;
+        let berryScore = 0;
+        let collectibleBerry = null;
+        let discoMode = false;
+        let discoTick = 0;
+
+        // Build Hotbar UI
+        function renderHotbar() {
+            const container = document.getElementById('hotbarContainer');
+            container.innerHTML = '';
+            BLOCK_TYPES.forEach(block => {
+                const btn = document.createElement('button');
+                const isSelected = selectedTool === block.id;
+                btn.className = `w-11 h-11 sm:w-13 sm:h-13 flex flex-col items-center justify-center border-3 transition-transform ${
+                    isSelected
+                        ? 'border-yellow-300 bg-[#b5b5b5] scale-105 shadow-[inset_2px_2px_0_#fff]'
+                        : 'border-[#373737] bg-[#8b8b8b] hover:bg-[#9e9e9e]'
+                }`;
+                btn.title = block.name;
+                btn.onclick = () => {
+                    selectedTool = block.id;
+                    document.getElementById('selectedBlockName').textContent = `Selected: ${block.name}`;
+                    renderHotbar();
+                    playSfx('place');
+                };
+
+                if (block.id === 'flower' || block.id === 'pickaxe' || block.id === 'jukebox') {
+                    btn.innerHTML = `<span class="text-xl sm:text-2xl">${block.icon}</span>`;
+                } else {
+                    btn.innerHTML = `
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 border-2 border-[#2d1b2e]" style="background:${block.main}; box-shadow: inset 3px 3px 0 ${block.top}, inset -3px -3px 0 ${block.side};"></div>
+                    `;
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function spawnCollectibleBerry() {
+            const openTiles = [];
+            for (let r = 1; r < ROWS - 1; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    if ((!grid[r][c] || grid[r][c] === 'flower') && !(c === harryPos.col && r === harryPos.row)) {
+                        openTiles.push({ c, r });
+                    }
+                }
+            }
+            if (openTiles.length > 0) {
+                collectibleBerry = openTiles[Math.floor(Math.random() * openTiles.length)];
+                drawSandbox();
+                playSfx('place');
+            }
+        }
+
+        function resetSandboxGrid() {
+            grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+            for (let c = 0; c < COLS; c++) {
+                grid[7][c] = 'pink_wool';
+                grid[8][c] = 'cherry_planks';
+            }
+            grid[6][2] = 'flower';
+            grid[6][3] = 'cherry_planks';
+            grid[5][3] = 'glowstone';
+            grid[6][12] = 'rose_quartz';
+            grid[5][12] = 'rose_quartz';
+            grid[4][12] = 'flower';
+            grid[6][13] = 'flower';
+
+            harryPos = { col: 7, row: 6, hopOffset: 0, facing: 1 };
+            spawnCollectibleBerry();
+            drawSandbox();
+            playSfx('place');
+        }
+
+        function resizeSandbox() {
+            const parent = sandboxCanvas.parentElement;
+            const width = parent.clientWidth;
+            tileSize = Math.floor(width / COLS);
+            sandboxCanvas.width = tileSize * COLS;
+            sandboxCanvas.height = tileSize * ROWS;
+            drawSandbox();
+        }
+        window.addEventListener('resize', resizeSandbox);
+
+        function drawBlock(c, r, typeId) {
+            const x = c * tileSize;
+            const y = r * tileSize;
+            const block = BLOCK_TYPES.find(b => b.id === typeId);
+            if (!block) return;
+
+            if (typeId === 'flower') {
+                const s = Math.floor(tileSize / 8);
+                sCtx.fillStyle = '#4ea85d';
+                sCtx.fillRect(x + s * 3.5, y + s * 4, s, s * 4);
+                sCtx.fillRect(x + s * 2, y + s * 5.5, s * 1.5, s);
+                sCtx.fillStyle = '#ff7eb3';
+                sCtx.fillRect(x + s * 2, y + s * 1.5, s * 4, s * 3);
+                sCtx.fillRect(x + s * 1.5, y + s * 2, s * 5, s * 2);
+                sCtx.fillStyle = '#fff066';
+                sCtx.fillRect(x + s * 3.2, y + s * 2.5, s * 1.6, s * 1.2);
+                return;
+            }
+
+            let mainColor = block.main;
+            let topColor = block.top;
+            let sideColor = block.side;
+
+            if (discoMode && r === 7) {
+                const discoPalette = [
+                    ['#ff66b3', '#ffb3d9', '#cc297a'],
+                    ['#b388ff', '#e0ccff', '#7c4dff'],
+                    ['#66e0ff', '#ccf5ff', '#00a3cc'],
+                    ['#ffe066', '#fff5cc', '#cca300']
+                ];
+                const pick = discoPalette[(c + discoTick) % discoPalette.length];
+                [mainColor, topColor, sideColor] = pick;
+            }
+
+            sCtx.fillStyle = mainColor;
+            sCtx.fillRect(x, y, tileSize, tileSize);
+
+            const bevel = Math.max(3, Math.floor(tileSize * 0.14));
+            sCtx.fillStyle = topColor;
+            sCtx.fillRect(x, y, tileSize, bevel);
+            sCtx.fillRect(x, y, bevel, tileSize);
+
+            sCtx.fillStyle = sideColor;
+            sCtx.fillRect(x, y + tileSize - bevel, tileSize, bevel);
+            sCtx.fillRect(x + tileSize - bevel, y, bevel, tileSize);
+
+            if (typeId === 'jukebox') {
+                // Disc slot on top
+                sCtx.fillStyle = '#1b1324';
+                sCtx.fillRect(x + tileSize * 0.25, y + tileSize * 0.42, tileSize * 0.5, tileSize * 0.16);
+            }
+
+            sCtx.strokeStyle = 'rgba(45, 27, 46, 0.35)';
+            sCtx.lineWidth = 2;
+            sCtx.strokeRect(x + 1, y + 1, tileSize - 2, tileSize - 2);
+        }
+
+        function drawCollectibleBerry() {
+            if (!collectibleBerry) return;
+            const x = collectibleBerry.c * tileSize;
+            const y = collectibleBerry.r * tileSize;
+            const u = tileSize / 16;
+
+            // Pixel Strawberry / Pink Berry
+            sCtx.fillStyle = '#ff2e7e';
+            sCtx.fillRect(x + 4 * u, y + 5 * u, 8 * u, 7 * u);
+            sCtx.fillRect(x + 5 * u, y + 12 * u, 6 * u, 2 * u);
+            // Leaf crown
+            sCtx.fillStyle = '#58b368';
+            sCtx.fillRect(x + 5 * u, y + 3 * u, 6 * u, 2 * u);
+            // Shine
+            sCtx.fillStyle = '#ffffff';
+            sCtx.fillRect(x + 5 * u, y + 6 * u, 2 * u, 2 * u);
+        }
+
+        function drawSandboxHarry() {
+            const x = harryPos.col * tileSize;
+            const y = harryPos.row * tileSize - harryPos.hopOffset;
+            const u = tileSize / 16;
+
+            // Body
+            sCtx.fillStyle = '#c9b3dc';
+            sCtx.fillRect(x + 2 * u, y + 6 * u, 12 * u, 9 * u);
+            // Flippers
+            sCtx.fillStyle = '#a88ec2';
+            sCtx.fillRect(x + 1 * u, y + 7 * u, 1.5 * u, 6 * u);
+            sCtx.fillRect(x + 13.5 * u, y + 7 * u, 1.5 * u, 6 * u);
+            // Belly
+            sCtx.fillStyle = '#f4eef9';
+            sCtx.fillRect(x + 4 * u, y + 8 * u, 8 * u, 7 * u);
+            // Head
+            sCtx.fillStyle = '#c9b3dc';
+            sCtx.fillRect(x + 3 * u, y + 0.5 * u, 10 * u, 6.5 * u);
+            // White Eye Patches
+            sCtx.fillStyle = '#f4eef9';
+            sCtx.fillRect(x + 4 * u, y + 2 * u, 3.5 * u, 4 * u);
+            sCtx.fillRect(x + 8.5 * u, y + 2 * u, 3.5 * u, 4 * u);
+            // Eyes
+            sCtx.fillStyle = '#1b1324';
+            sCtx.fillRect(x + 5 * u, y + 3 * u, 1.8 * u, 1.8 * u);
+            sCtx.fillRect(x + 9.2 * u, y + 3 * u, 1.8 * u, 1.8 * u);
+            // Eye Sparkles
+            sCtx.fillStyle = '#ffffff';
+            sCtx.fillRect(x + 5.2 * u, y + 3.2 * u, 0.7 * u, 0.7 * u);
+            sCtx.fillRect(x + 9.4 * u, y + 3.2 * u, 0.7 * u, 0.7 * u);
+            // Beak
+            sCtx.fillStyle = '#686475';
+            sCtx.fillRect(x + 6.5 * u, y + 4.5 * u, 3 * u, 2 * u);
+            // Feet
+            sCtx.fillStyle = '#5b5766';
+            sCtx.fillRect(x + 4 * u, y + 15 * u, 3 * u, 1 * u);
+            sCtx.fillRect(x + 9 * u, y + 15 * u, 3 * u, 1 * u);
+
+            // Equipped Hat Preview on Mini Harry
+            if (equippedOutfit.hat === 'flower') {
+                sCtx.fillStyle = '#ff69a6';
+                sCtx.fillRect(x + 3 * u, y - 0.5 * u, 10 * u, 1.5 * u);
+            } else if (equippedOutfit.hat === 'diamond') {
+                sCtx.fillStyle = '#66f2ff';
+                sCtx.fillRect(x + 4 * u, y - 1 * u, 8 * u, 1.5 * u);
+            } else if (equippedOutfit.hat === 'party') {
+                sCtx.fillStyle = '#ffe066';
+                sCtx.fillRect(x + 6 * u, y - 2 * u, 4 * u, 2.5 * u);
+            }
+
+            // Outline
+            sCtx.strokeStyle = '#2d1b2e';
+            sCtx.lineWidth = 2;
+            sCtx.strokeRect(x + 2 * u, y + 6 * u, 12 * u, 9 * u);
+            sCtx.strokeRect(x + 3 * u, y + 0.5 * u, 10 * u, 6.5 * u);
+        }
+
+        function drawSandbox() {
+            sCtx.fillStyle = isNightMode ? '#1e1233' : '#ffe8f2';
+            sCtx.fillRect(0, 0, sandboxCanvas.width, sandboxCanvas.height);
+
+            // Pixel Clouds / Stars
+            sCtx.fillStyle = isNightMode ? 'rgba(255, 214, 245, 0.45)' : 'rgba(255, 255, 255, 0.75)';
+            sCtx.fillRect(tileSize * 1.5, tileSize * 1, tileSize * 2.5, tileSize * 0.6);
+            sCtx.fillRect(tileSize * 11, tileSize * 1.5, tileSize * 3, tileSize * 0.6);
+
+            sCtx.strokeStyle = isNightMode ? 'rgba(255,255,255,0.06)' : 'rgba(45,27,46,0.08)';
+            sCtx.lineWidth = 1;
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    sCtx.strokeRect(c * tileSize, r * tileSize, tileSize, tileSize);
+                    if (grid[r][c]) {
+                        drawBlock(c, r, grid[r][c]);
+                    }
+                }
+            }
+
+            drawCollectibleBerry();
+            drawSandboxHarry();
+        }
+
+        function getCanvasTile(clientX, clientY) {
+            const rect = sandboxCanvas.getBoundingClientRect();
+            const scaleX = sandboxCanvas.width / rect.width;
+            const scaleY = sandboxCanvas.height / rect.height;
+            const x = (clientX - rect.left) * scaleX;
+            const y = (clientY - rect.top) * scaleY;
+
+            const c = Math.floor(x / tileSize);
+            const r = Math.floor(y / tileSize);
+            if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return null;
+            return { c, r };
+        }
+
+        function moveHarryTo(c, r, withSfx = false) {
+            if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return false;
+            if (grid[r][c] && grid[r][c] !== 'flower') return false;
+            if (c === harryPos.col && r === harryPos.row) return false;
+
+            harryPos.facing = c >= harryPos.col ? 1 : -1;
+            harryPos.col = c;
+            harryPos.row = r;
+            harryPos.hopOffset = Math.floor(tileSize * 0.18);
+
+            // Check if Harry collected a wild berry
+            if (collectibleBerry && collectibleBerry.c === c && collectibleBerry.r === r) {
+                berryScore += 1;
+                document.getElementById('berryScoreCount').textContent = berryScore;
+                updateHappiness(10);
+                addXp(15);
+                playSfx('berry');
+                showSandboxToast(`🍓 Yummy! Collected Pink Berry #${berryScore}! (+15 XP)`);
+                if (berryScore === 5 && !unlockedAdvancements.has('berry5')) {
+                    unlockedAdvancements.add('berry5');
+                    showGlobalAdvancement('🍓', 'Berry Forager (5 Berries Collected!)');
+                }
+                spawnCollectibleBerry();
+            } else if (withSfx) {
+                playSfx('squeak');
+            }
+
+            drawSandbox();
+            setTimeout(() => {
+                harryPos.hopOffset = 0;
+                drawSandbox();
+            }, 130);
+            return true;
+        }
+
+        function moveHarryByDelta(dc, dr) {
+            moveHarryTo(harryPos.col + dc, harryPos.row + dr, true);
+        }
+
+        function handleSandboxInteract(clientX, clientY, button = 0) {
+            const tile = getCanvasTile(clientX, clientY);
+            if (!tile) return;
+            const { c, r } = tile;
+
+            // Right-click moves Harry directly to tile
+            if (button === 2) {
+                moveHarryTo(c, r, true);
+                return;
+            }
+
+            // Left-click on Harry starts mouse drag + hop
+            if (c === harryPos.col && r === harryPos.row) {
+                isDraggingHarry = true;
+                makeSandboxHarryHop();
+                updateHappiness(5);
+                showSandboxToast('*Squeak!* Drag Harry or use Arrow Keys / WASD!');
+                playSfx('squeak');
+                return;
+            }
+
+            if (selectedTool === 'pickaxe') {
+                if (grid[r][c]) {
+                    grid[r][c] = null;
+                    playSfx('break');
+                }
+            } else {
+                grid[r][c] = selectedTool;
+                playSfx('place');
+                updateHappiness(2);
+                addXp(2);
+                if (selectedTool === 'jukebox' && !discoMode) {
+                    toggleSandboxDisco();
+                }
+            }
+            drawSandbox();
+        }
+
+        sandboxCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        sandboxCanvas.addEventListener('pointerdown', (e) => {
+            handleSandboxInteract(e.clientX, e.clientY, e.button);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDraggingHarry) return;
+            const tile = getCanvasTile(e.clientX, e.clientY);
+            if (!tile) return;
+            moveHarryTo(tile.c, tile.r, false);
+        });
+
+        window.addEventListener('pointerup', () => {
+            isDraggingHarry = false;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+            let nextCol = harryPos.col;
+            let nextRow = harryPos.row;
+            let handled = false;
+
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                nextCol -= 1;
+                handled = true;
+            } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                nextCol += 1;
+                handled = true;
+            } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+                nextRow -= 1;
+                handled = true;
+            } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+                nextRow += 1;
+                handled = true;
+            }
+
+            if (handled) {
+                e.preventDefault();
+                moveHarryTo(nextCol, nextRow, true);
+            }
+        });
+
+        function makeSandboxHarryHop() {
+            harryPos.hopOffset = Math.floor(tileSize * 0.35);
+            drawSandbox();
+            setTimeout(() => {
+                harryPos.hopOffset = 0;
+                drawSandbox();
+            }, 220);
+        }
+
+        function updateHappiness(amount) {
+            happiness = Math.min(100, Math.max(10, happiness + amount));
+            const bar = document.getElementById('happinessBar');
+            bar.style.width = `${happiness}%`;
+            bar.textContent = `${happiness}%`;
+
+            const fullHearts = Math.round(happiness / 20);
+            document.getElementById('heartDisplay').textContent =
+                '❤️'.repeat(fullHearts) + '🤍'.repeat(5 - fullHearts);
+        }
+
+        let toastTimer = null;
+        function showSandboxToast(msg) {
+            const toast = document.getElementById('sandboxToast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+
+        function feedHarryBerry() {
+            updateHappiness(15);
+            addXp(10);
+            makeSandboxHarryHop();
+            playSfx('berry');
+            showSandboxToast('🍓 Yum! Harry ate a Sweet Pink Berry! (+15% Love)');
+        }
+
+        let discoInterval = null;
+        function toggleSandboxDisco() {
+            discoMode = !discoMode;
+            const btn = document.getElementById('discoToggleBtn');
+            if (discoMode) {
+                btn.textContent = '🪩 Disco Floor: ON';
+                btn.classList.add('mc-btn-active');
+                playSfx('dance');
+                showSandboxToast('🎶 Party Mode! Harry is dancing on the Disco Floor!');
+                discoInterval = setInterval(() => {
+                    discoTick++;
+                    harryPos.hopOffset = discoTick % 2 === 0 ? Math.floor(tileSize * 0.25) : 0;
+                    const nextCol = harryPos.col + (discoTick % 4 < 2 ? 1 : -1);
+                    if (nextCol >= 1 && nextCol < COLS - 1 && (!grid[harryPos.row][nextCol] || grid[harryPos.row][nextCol] === 'flower')) {
+                        harryPos.col = nextCol;
+                    }
+                    drawSandbox();
+                }, 380);
+            } else {
+                btn.textContent = '🪩 Disco Floor: OFF';
+                btn.classList.remove('mc-btn-active');
+                clearInterval(discoInterval);
+                harryPos.hopOffset = 0;
+                drawSandbox();
+            }
+        }
+
+        function saveWorldToLocal() {
+            try {
+                localStorage.setItem('harryPinkWorldGrid', JSON.stringify({ grid, harryPos }));
+                playSfx('berry');
+                showSandboxToast('💾 World saved to browser storage!');
+            } catch (e) {
+                showSandboxToast('⚠️ Could not save world.');
+            }
+        }
+
+        function loadWorldFromLocal() {
+            try {
+                const raw = localStorage.getItem('harryPinkWorldGrid');
+                if (!raw) {
+                    showSandboxToast('📂 No saved world found yet!');
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                if (parsed.grid && parsed.harryPos) {
+                    grid = parsed.grid;
+                    harryPos = parsed.harryPos;
+                    drawSandbox();
+                    playSfx('berry');
+                    showSandboxToast('📂 Loaded your saved Cherry World!');
+                }
+            } catch (e) {
+                showSandboxToast('⚠️ Invalid saved world data.');
+            }
+        }
+
+        function exportWorldJson() {
+            const payload = JSON.stringify({ name: 'HarryPinkBlueprint', grid, harryPos });
+            const tempInput = document.createElement('textarea');
+            tempInput.value = payload;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            playSfx('craft');
+            showSandboxToast('📋 World JSON Blueprint copied to clipboard!');
+        }
+
+        /* ==========================================================================
+           7. VOXEL WARDROBE & AVATAR EXPORTER
+           ========================================================================== */
+        const equippedOutfit = {
+            hat: 'none',
+            eye: 'none',
+            neck: 'none'
+        };
+
+        function equipAccessory(slot, value) {
+            equippedOutfit[slot] = value;
+
+            // Update active button state
+            const containerMap = { hat: 'hatOptions', eye: 'eyeOptions', neck: 'neckOptions' };
+            const container = document.getElementById(containerMap[slot]);
+            if (container) {
+                container.querySelectorAll('button').forEach(btn => {
+                    if (btn.dataset.val === value) {
+                        btn.classList.add('mc-btn-active');
+                    } else {
+                        btn.classList.remove('mc-btn-active');
+                    }
+                });
+            }
+
+            renderHeroAccessories();
+            drawSandbox();
+            playSfx('place');
+            addXp(5);
+        }
+
+        function renderHeroAccessories() {
+            const hatLayer = document.getElementById('hero-hat-layer');
+            const eyeLayer = document.getElementById('hero-eyewear-layer');
+            const neckLayer = document.getElementById('hero-neckwear-layer');
+
+            // 1. Hats
+            if (equippedOutfit.hat === 'flower') {
+                hatLayer.innerHTML = `
+                    <rect x="64" y="14" width="112" height="10" fill="#58b368" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="72" y="8" width="16" height="14" fill="#ff69a6" stroke="#2d1b2e" stroke-width="2"/>
+                    <rect x="77" y="12" width="6" height="6" fill="#ffe066"/>
+                    <rect x="112" y="6" width="16" height="14" fill="#ffffff" stroke="#2d1b2e" stroke-width="2"/>
+                    <rect x="117" y="10" width="6" height="6" fill="#ff69a6"/>
+                    <rect x="152" y="8" width="16" height="14" fill="#ff69a6" stroke="#2d1b2e" stroke-width="2"/>
+                    <rect x="157" y="12" width="6" height="6" fill="#ffe066"/>
+                `;
+            } else if (equippedOutfit.hat === 'diamond') {
+                hatLayer.innerHTML = `
+                    <polygon points="74,20 74,4 94,14 120,2 146,14 166,4 166,20" fill="#5ce1e6" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="115" y="10" width="10" height="8" fill="#ff69a6"/>
+                `;
+            } else if (equippedOutfit.hat === 'party') {
+                hatLayer.innerHTML = `
+                    <polygon points="96,20 120,-8 144,20" fill="#ffe066" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="114" y="-14" width="12" height="10" fill="#ff69a6" stroke="#2d1b2e" stroke-width="2"/>
+                `;
+            } else {
+                hatLayer.innerHTML = '';
+            }
+
+            // 2. Eyewear
+            if (equippedOutfit.eye === 'shades') {
+                eyeLayer.innerHTML = `
+                    <rect x="66" y="56" width="108" height="6" fill="#111111"/>
+                    <rect x="74" y="56" width="38" height="22" fill="#18181b" stroke="#000" stroke-width="2"/>
+                    <rect x="128" y="56" width="38" height="22" fill="#18181b" stroke="#000" stroke-width="2"/>
+                    <rect x="80" y="60" width="8" height="4" fill="#ffffff"/>
+                    <rect x="134" y="60" width="8" height="4" fill="#ffffff"/>
+                `;
+            } else if (equippedOutfit.eye === 'heart') {
+                eyeLayer.innerHTML = `
+                    <rect x="72" y="55" width="40" height="24" rx="4" fill="#ff2e7e" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="128" y="55" width="40" height="24" rx="4" fill="#ff2e7e" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="112" y="62" width="16" height="5" fill="#2d1b2e"/>
+                    <rect x="78" y="60" width="8" height="5" fill="#ffc2dc"/>
+                    <rect x="134" y="60" width="8" height="5" fill="#ffc2dc"/>
+                `;
+            } else {
+                eyeLayer.innerHTML = '';
+            }
+
+            // 3. Neckwear
+            if (equippedOutfit.neck === 'scarf') {
+                neckLayer.innerHTML = `
+                    <rect x="56" y="114" width="128" height="18" fill="#ff69a6" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="134" y="132" width="24" height="42" fill="#ff69a6" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="134" y="144" width="24" height="6" fill="#ffe066"/>
+                    <rect x="134" y="160" width="24" height="6" fill="#ffe066"/>
+                `;
+            } else if (equippedOutfit.neck === 'bowtie') {
+                neckLayer.innerHTML = `
+                    <polygon points="94,114 120,124 94,134" fill="#d94682" stroke="#2d1b2e" stroke-width="3"/>
+                    <polygon points="146,114 120,124 146,134" fill="#d94682" stroke="#2d1b2e" stroke-width="3"/>
+                    <rect x="114" y="118" width="12" height="12" fill="#ffe066" stroke="#2d1b2e" stroke-width="2"/>
+                `;
+            } else {
+                neckLayer.innerHTML = '';
+            }
+
+            // Update status labels
+            const count = [equippedOutfit.hat, equippedOutfit.eye, equippedOutfit.neck].filter(v => v !== 'none').length;
+            const labels = ['Classic Plush', 'Cute Starter', 'Pastel Trendsetter', 'Legendary Drip'];
+            const stars = ['★☆☆', '★★☆', '★★★', '★★★+'];
+            document.getElementById('heroOutfitText').textContent = labels[count];
+            document.getElementById('styleRatingText').textContent = `${labels[count]} (${stars[count]})`;
+        }
+
+        function randomizeOutfit() {
+            const hats = ['none', 'flower', 'diamond', 'party'];
+            const eyes = ['none', 'shades', 'heart'];
+            const necks = ['none', 'scarf', 'bowtie'];
+            equipAccessory('hat', hats[Math.floor(Math.random() * hats.length)]);
+            equipAccessory('eye', eyes[Math.floor(Math.random() * eyes.length)]);
+            equipAccessory('neck', necks[Math.floor(Math.random() * necks.length)]);
+            triggerHarryAction('dance');
+        }
+
+        function downloadHarryAvatarSvg() {
+            const svgEl = document.getElementById('heroHarrySvg');
+            const serializer = new XMLSerializer();
+            const source = serializer.serializeToString(svgEl);
+            const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'harry-pink-voxel-avatar.svg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            playSfx('craft');
+            showGlobalAdvancement('🎨', 'Downloaded Custom Harry SVG Avatar!');
+        }
+
+        /* ==========================================================================
+           8. MINECRAFT 3x3 CRAFTING TABLE MINI-PUZZLE
+           ========================================================================== */
+        const INGREDIENTS = [
+            { id: 'berry', icon: '🍓', name: 'Pink Berry' },
+            { id: 'wheat', icon: '🌾', name: 'Golden Wheat' },
+            { id: 'planks', icon: '🪵', name: 'Cherry Planks' },
+            { id: 'quartz', icon: '💎', name: 'Rose Quartz' },
+            { id: 'wool', icon: '🧶', name: 'Pink Wool' },
+            { id: 'eraser', icon: '❌', name: 'Clear Slot' }
+        ];
+
+        let selectedIngredient = 'berry';
+        let craftingGrid = Array(9).fill(null);
+        let currentRecipeResult = null;
+
+        function initCraftingTable() {
+            const paletteEl = document.getElementById('ingredientPalette');
+            paletteEl.innerHTML = '';
+            INGREDIENTS.forEach(ing => {
+                const btn = document.createElement('button');
+                btn.className = `mc-btn px-2.5 py-1 text-base sm:text-lg font-bold rounded-sm flex items-center gap-1 ${
+                    selectedIngredient === ing.id ? 'mc-btn-active' : ''
+                }`;
+                btn.innerHTML = `<span>${ing.icon}</span><span>${ing.name}</span>`;
+                btn.onclick = () => {
+                    selectedIngredient = ing.id;
+                    initCraftingTable();
+                    playSfx('place');
+                };
+                paletteEl.appendChild(btn);
+            });
+
+            renderCraftingMatrix();
+        }
+
+        function renderCraftingMatrix() {
+            const matrixEl = document.getElementById('craftingMatrix');
+            matrixEl.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const slot = document.createElement('button');
+                slot.className = 'mc-slot w-13 h-13 sm:w-16 sm:h-16 flex items-center justify-center text-2xl sm:text-3xl cursor-pointer';
+                const item = INGREDIENTS.find(x => x.id === craftingGrid[i]);
+                slot.textContent = item ? item.icon : '';
+                slot.onclick = () => {
+                    if (selectedIngredient === 'eraser') {
+                        craftingGrid[i] = null;
+                        playSfx('break');
+                    } else {
+                        craftingGrid[i] = selectedIngredient;
+                        playSfx('place');
+                    }
+                    evaluateCraftingRecipe();
+                    renderCraftingMatrix();
+                };
+                matrixEl.appendChild(slot);
+            }
+        }
+
+        function evaluateCraftingRecipe() {
+            const g = craftingGrid;
+            const outSlot = document.getElementById('craftOutputSlot');
+            const outName = document.getElementById('craftOutputName');
+
+            // Recipe 1: Golden Berry Tart (Wheat [3], Berry [4], Wheat [5])
+            const isBerryTart = g[3] === 'wheat' && g[4] === 'berry' && g[5] === 'wheat' &&
+                !g[0] && !g[1] && !g[2] && !g[6] && !g[7] && !g[8];
+
+            // Recipe 2: Cherry Jukebox (Planks all around [0,1,2,3,5,6,7,8], Quartz [4])
+            const isJukebox = [0,1,2,3,5,6,7,8].every(idx => g[idx] === 'planks') && g[4] === 'quartz';
+
+            // Recipe 3: Plushie Heart Totem (Wool at [0], [2], [7])
+            const isHeartTotem = g[0] === 'wool' && g[2] === 'wool' && g[7] === 'wool' &&
+                !g[1] && !g[3] && !g[4] && !g[5] && !g[6] && !g[8];
+
+            if (isBerryTart) {
+                currentRecipeResult = { icon: '🥧', name: 'Golden Berry Tart', action: () => { updateHappiness(30); triggerHarryAction('pet'); } };
+            } else if (isJukebox) {
+                currentRecipeResult = { icon: '📻', name: 'Cherry Jukebox', action: () => { if (!musicPlaying) toggleBackgroundMusic(); triggerHarryAction('dance'); } };
+            } else if (isHeartTotem) {
+                currentRecipeResult = { icon: '💝', name: 'Plushie Totem', action: () => { updateHappiness(100); triggerHarryAction('spin'); } };
+            } else {
+                currentRecipeResult = null;
+            }
+
+            if (currentRecipeResult) {
+                outSlot.textContent = currentRecipeResult.icon;
+                outSlot.classList.add('ring-4', 'ring-yellow-300');
+                outName.textContent = currentRecipeResult.name;
+            } else {
+                outSlot.textContent = '❓';
+                outSlot.classList.remove('ring-4', 'ring-yellow-300');
+                outName.textContent = 'Empty';
+            }
+        }
+
+        function claimCraftedItem() {
+            if (!currentRecipeResult) {
+                playSfx('break');
+                return;
+            }
+            playSfx('craft');
+            addXp(25);
+            showGlobalAdvancement(currentRecipeResult.icon, `Crafted: ${currentRecipeResult.name}! (+25 XP)`);
+            currentRecipeResult.action();
+            clearCraftingGrid();
+        }
+
+        function clearCraftingGrid() {
+            craftingGrid = Array(9).fill(null);
+            currentRecipeResult = null;
+            evaluateCraftingRecipe();
+            renderCraftingMatrix();
+        }
+
+        /* ==========================================================================
+           9. LORE ACHIEVEMENT CELEBRATION
+           ========================================================================== */
+        function celebrateAchievement(cardEl, title) {
+            playSfx('berry');
+            addXp(10);
+            cardEl.classList.add('ring-4', 'ring-pink-400');
+            setTimeout(() => cardEl.classList.remove('ring-4', 'ring-pink-400'), 700);
+            showGlobalAdvancement('🏆', title);
+            triggerHarryAction('dance');
+        }
+
+        /* ==========================================================================
+           10. FAN GUESTBOOK / WOODEN SIGNS (WITH LOCALSTORAGE PERSISTENCE)
+           ========================================================================== */
+        const defaultSigns = [
+            { author: 'CherryBuilder99', message: 'Welcome to the Cherry Grove Harry! Your pastel wool looks super cozy!' },
+            { author: 'AxolotlQueen', message: 'Best voxel penguin in all of Minecraft. 10/10 would share sweet berries!' },
+            { author: 'PixelPenguinFan', message: 'So happy to see Harry restored and dancing on the disco blocks!' }
+        ];
+
+        let guestbookSigns = [];
+
+        function loadSigns() {
+            try {
+                const saved = localStorage.getItem('harryPinkGuestbook');
+                guestbookSigns = saved ? JSON.parse(saved) : [...defaultSigns];
+            } catch (e) {
+                guestbookSigns = [...defaultSigns];
+            }
+            renderSigns();
+        }
+
+        function renderSigns() {
+            const gridEl = document.getElementById('signsGrid');
+            gridEl.innerHTML = '';
+            guestbookSigns.forEach(sign => {
+                const div = document.createElement('div');
+                div.className = 'mc-wood-sign p-4 rounded-sm text-center flex flex-col justify-between min-h-[130px]';
+                div.innerHTML = `
+                    <p class="text-xl sm:text-2xl leading-snug font-bold">"${escapeHtml(sign.message)}"</p>
+                    <p class="font-pixel-title text-[10px] sm:text-xs mt-3 pt-2 border-t-2 border-[#3d2410]/30 text-[#4a280b]">
+                        - ${escapeHtml(sign.author)}
+                    </p>
+                `;
+                gridEl.appendChild(div);
+            });
+        }
+
+        function addFanSign(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('visitorName');
+            const msgInput = document.getElementById('visitorMessage');
+            const author = nameInput.value.trim();
+            const message = msgInput.value.trim();
+
+            if (!author || !message) return;
+
+            guestbookSigns.unshift({ author, message });
+            try {
+                localStorage.setItem('harryPinkGuestbook', JSON.stringify(guestbookSigns));
+            } catch (e) {}
+
+            renderSigns();
+            nameInput.value = '';
+            msgInput.value = '';
+            playSfx('place');
+            updateHappiness(10);
+            addXp(15);
+            showGlobalAdvancement('🪧', 'Placed Cherry Oak Sign! (+15 XP)');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /* ==========================================================================
+           INITIALIZE ON WINDOW LOAD
+           ========================================================================== */
+        window.onload = function () {
+            renderHotbar();
+            resetSandboxGrid();
+            resizeSandbox();
+            initCraftingTable();
+            loadSigns();
+        };
+    </script>
+</body>
+</html>
